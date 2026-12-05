@@ -18,7 +18,7 @@
 <br><br>
 <b>写一门编译语言</b> — Rust 从零实现的原生编译语言 <a href="https://github.com/freedom-winds/talqor">talqor</a>，Cranelift + LLVM 双后端<br>
 <b>造几个仿真器</b> — 物理运动跟踪 · 400 智能体垂直校园 · 三维热学工作台<br>
-<b>抓上游的虫</b> — nginx · systemd · openssl · oxc · redis-rs 等 18 个项目，67 PR / 16 merged
+<b>抓上游的虫</b> — nginx · systemd · openssl · oxc · redis-rs 等 18 个项目，67 PR / 17 merged
 <br><br>
 <img src="https://img.shields.io/badge/Rust-0F3350?style=flat-square&labelColor=0B1220&logo=rust&logoColor=DFF6FF" alt="Rust"> <img src="https://img.shields.io/badge/C-134A6B?style=flat-square&labelColor=0B1220&logo=c&logoColor=DFF6FF" alt="C"> <img src="https://img.shields.io/badge/Go-176285?style=flat-square&labelColor=0B1220&logo=go&logoColor=DFF6FF" alt="Go"> <img src="https://img.shields.io/badge/Python-1B7A9E?style=flat-square&labelColor=0B1220&logo=python&logoColor=DFF6FF" alt="Python"> <img src="https://img.shields.io/badge/TypeScript-1F93B6?style=flat-square&labelColor=0B1220&logo=typescript&logoColor=DFF6FF" alt="TypeScript">
 </div>
@@ -39,10 +39,10 @@
 | **redis-rs**<br><sub>Rust 生态事实标准的 Redis 客户端</sub> | cluster-async ASKING 失败传播与重定向路由重置 #2305 / #2306 | ![](https://img.shields.io/badge/merged-1F7A54?style=flat-square&labelColor=0B1220) |
 | **libcoap**<br><sub>IoT 通信协议 CoAP（RFC 7252）的主流 C 实现</sub> | OSCORE CBOR 大计数导致的无限循环 #2109 | ![](https://img.shields.io/badge/merged-1F7A54?style=flat-square&labelColor=0B1220) |
 | **openmls**<br><sub>IETF 端到端加密群聊标准 MLS（RFC 9420）主流 Rust 实现</sub> | MemoryStorage 提案队列残留 #2163（#2165 / #2166 因上游裁撤 DS crate 关闭） | ![](https://img.shields.io/badge/merged-1F7A54?style=flat-square&labelColor=0B1220) |
+| **esp-idf**<br><sub>乐鑫 ESP32 系列官方开发框架</sub> | 边界校验三连：OTA 分区数上界 #19382 <b>已并入 master</b>；UART 队列长度 #19381 · flash 读取越界 #19383 评审中 | ![](https://img.shields.io/badge/merged-1F7A54?style=flat-square&labelColor=0B1220) |
 | **nginx**<br><sub>全球三分之一的网站跑在它上面</sub> | 空 `X-Forwarded-For` 读越界 · slice 滤镜 `Content-Range` 有符号溢出（UBSan 复现） | ![](https://img.shields.io/badge/open-1E5B82?style=flat-square&labelColor=0B1220) |
 | **systemd**<br><sub>主流 Linux 发行版的 1 号进程</sub> | journal-remote 大文件上传边界与断点续传健壮性（多轮 review） | ![](https://img.shields.io/badge/open-1E5B82?style=flat-square&labelColor=0B1220) |
 | **openssl**<br><sub>互联网 HTTPS 背后的加密库</sub> | `SSL_CTX_new_ex()` 失败路径 keylog_lock 泄漏 #33600 · 多素数 RSA info 顺序 #33601 | ![](https://img.shields.io/badge/open-1E5B82?style=flat-square&labelColor=0B1220) |
-| **esp-idf**<br><sub>乐鑫 ESP32 系列官方开发框架</sub> | 边界校验 #19381–#19383：UART 队列长度 · OTA 分区数上界 · flash 读取越界 | ![](https://img.shields.io/badge/open-1E5B82?style=flat-square&labelColor=0B1220) |
 | **oxc**<br><sub>高性能 JS 工具链（Rust 实现）</sub> | minifier / parser / regex / checker 共 22 个修复 PR（18 个评审中） | ![](https://img.shields.io/badge/open-1E5B82?style=flat-square&labelColor=0B1220) |
 | **gopcua**<br><sub>Go 原生 OPC-UA 协议栈</sub> | Variant 负长度 / 维度分配上界校验——bug 确认真实，由上游 #936 修复（已合并） | ![](https://img.shields.io/badge/confirmed-2FA8C9?style=flat-square&labelColor=0B1220) |
 | micropython · libsql · hyper · nghttp3 | 安全审计、边界与并发修复 | ![](https://img.shields.io/badge/partial-3F5A6E?style=flat-square&labelColor=0B1220) |
@@ -112,7 +112,7 @@ Windows 托盘应用，后台记录键盘输入：SQLite 本地存储，完整�
 | --- | --- |
 | [nginx](https://github.com/nginx/nginx) | #1942 slice `Content-Range` 有符号溢出 · #1946 空 `X-Forwarded-For` 读越界（open） |
 | [systemd](https://github.com/systemd/systemd) | #44702 journal-remote 大文件上传边界与断点续传（open，多轮 review） |
-| [esp-idf](https://github.com/espressif/esp-idf) | #19381–#19383 UART / OTA / flash 边界校验修复（open） |
+| [esp-idf](https://github.com/espressif/esp-idf) | #19382 OTA 分区数上界**已并入 master**（9a6c643f2，含维护者补的回归测试）· #19381/#19383 UART / flash 修复（open） |
 | [openmls](https://github.com/openmls/openmls) | #2163 **merged** · #2165 / #2166 MLS 协议修复（closed，上游裁撤 DS/CLI crate）· #2164 closed |
 | [redis-rs](https://github.com/redis-rs/redis-rs) | #2305 / #2306 **merged** · #2307 closed |
 | [libcoap](https://github.com/obgm/libcoap) | #2109 **merged** |
@@ -123,7 +123,7 @@ Windows 托盘应用，后台记录键盘输入：SQLite 本地存储，完整�
 | [micropython](https://github.com/micropython/micropython) | #19812 IOBase write 传 memoryview（open）· #19811 closed |
 | [libsql](https://github.com/tursodatabase/libsql) | #2303 legacy HTTP savepoint 检查 · #2304 cursor step_end 反序列化（open） |
 | [lz4](https://github.com/lz4/lz4) | #1935 `continue_destSize` 流状态损坏（维护者确认并以独立补丁修复，随 v1.11.0 发布，changelog 致谢 @freedom-winds）· #1936 closed |
-| [openssl](https://github.com/openssl/openssl) | #33600 `SSL_CTX_new_ex()` 失败路径 keylog_lock 泄漏 · #33601 多素数 RSA info 顺序（open） |
+| [openssl](https://github.com/openssl/openssl) | #33600 `SSL_CTX_new_ex()` 失败路径 keylog_lock 泄漏 · #33601 多素数 RSA info 顺序（open，二审意见 mostly good、按反馈修改中） |
 | rust-sdk · modrinth/code | 边界、生命周期与解压路径修复（closed / 部分合并） |
 
 </details>
