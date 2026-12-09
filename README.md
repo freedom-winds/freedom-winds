@@ -18,7 +18,7 @@
 <br><br>
 <b>写一门编译语言</b> — Rust 从零实现的原生编译语言 <a href="https://github.com/freedom-winds/talqor">talqor</a>，Cranelift + LLVM 双后端<br>
 <b>造几个仿真器</b> — 物理运动跟踪 · 400 智能体垂直校园 · 三维热学工作台<br>
-<b>抓上游的虫</b> — nginx · systemd · openssl · oxc · redis-rs 等 18 个项目，67 PR / 17 merged
+<b>抓上游的虫</b> — curl · nginx · systemd · openssl · oxc · redis-rs 等 19 个项目，69 PR / 18 merged
 <br><br>
 <img src="https://img.shields.io/badge/Rust-0F3350?style=flat-square&labelColor=0B1220&logo=rust&logoColor=DFF6FF" alt="Rust"> <img src="https://img.shields.io/badge/C-134A6B?style=flat-square&labelColor=0B1220&logo=c&logoColor=DFF6FF" alt="C"> <img src="https://img.shields.io/badge/Go-176285?style=flat-square&labelColor=0B1220&logo=go&logoColor=DFF6FF" alt="Go"> <img src="https://img.shields.io/badge/Python-1B7A9E?style=flat-square&labelColor=0B1220&logo=python&logoColor=DFF6FF" alt="Python"> <img src="https://img.shields.io/badge/TypeScript-1F93B6?style=flat-square&labelColor=0B1220&logo=typescript&logoColor=DFF6FF" alt="TypeScript">
 </div>
@@ -35,6 +35,7 @@
 
 | 上游 | 修复 | 状态 |
 | --- | --- | --- |
+| **curl**<br><sub>全网数据传输的事实标准 · 命令行与 libcurl 驱动半个互联网</sub> | SOCKS4 + `--ipv6` 时 DNS 查询掩码归零、握手必失败 #24293——已并入 master（df557eec2d，署名保留） | ![](https://img.shields.io/badge/merged-1F7A54?style=flat-square&labelColor=0B1220) |
 | **lz4**<br><sub>GB/s 级实时压缩事实标准 · Linux 内核 / Android / ZFS 内置，数十亿设备在跑</sub> | HC `continue_destSize` 部分消费后的流状态损坏——官方 changelog 单独致谢 | ![](https://img.shields.io/badge/credited-1F7A54?style=flat-square&labelColor=0B1220) |
 | **redis-rs**<br><sub>Rust 生态事实标准的 Redis 客户端</sub> | cluster-async ASKING 失败传播与重定向路由重置 #2305 / #2306 | ![](https://img.shields.io/badge/merged-1F7A54?style=flat-square&labelColor=0B1220) |
 | **libcoap**<br><sub>IoT 通信协议 CoAP（RFC 7252）的主流 C 实现</sub> | OSCORE CBOR 大计数导致的无限循环 #2109 | ![](https://img.shields.io/badge/merged-1F7A54?style=flat-square&labelColor=0B1220) |
@@ -110,6 +111,7 @@ Windows 托盘应用，后台记录键盘输入：SQLite 本地存储，完整�
 
 | 仓库 | PR |
 | --- | --- |
+| [curl](https://github.com/curl/curl) | #24293 SOCKS4 + `--ipv6` DNS 查询掩码归零**已并入 master**（df557eec2d）· #24294 `CURLOPT_USERPWD` OOM 双释放+泄漏双修（open，维护者讨论中） |
 | [nginx](https://github.com/nginx/nginx) | #1942 slice `Content-Range` 有符号溢出 · #1946 空 `X-Forwarded-For` 读越界（open） |
 | [systemd](https://github.com/systemd/systemd) | #44702 journal-remote 大文件上传边界与断点续传（open，多轮 review） |
 | [esp-idf](https://github.com/espressif/esp-idf) | #19382 OTA 分区数上界**已并入 master**（9a6c643f2，含维护者补的回归测试）· #19381/#19383 UART / flash 修复（open） |
